@@ -8,8 +8,19 @@ const isolationHeaders = {
   'Cross-Origin-Embedder-Policy': 'credentialless',
 }
 
+function downloadYoloModel() {
+  return {
+    name: 'download-yolo-model',
+    apply: 'build',
+    async buildStart() {
+      const { downloadModel } = await import('./scripts/download-model.js')
+      await downloadModel()
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), downloadYoloModel()],
   assetsInclude: ['**/*.wasm'],
   optimizeDeps: {
     exclude: ['@ultralytics/yolo'],

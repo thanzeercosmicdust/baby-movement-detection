@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/download-model.js && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "node --test src/utils/boundaryUtils.test.js src/utils/detectionUtils.test.js src/utils/movementUtils.test.js src/utils/alertUtils.test.js src/utils/boxMotion.test.js src/services/objectTracker.test.js src/services/frameSampler.test.js",

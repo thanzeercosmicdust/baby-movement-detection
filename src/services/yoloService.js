@@ -29,7 +29,7 @@ export async function loadYoloModel(source = DEFAULT_MODEL_URL) {
     const message = String(error?.message || error)
     if (message.includes('404') || message.toLowerCase().includes('failed to fetch')) {
       throw new Error(
-        'Could not load /models/yolo26n.onnx. Run npm run download-model, or choose an ONNX file with Load ONNX. The browser cannot download the GitHub release directly because it does not send CORS headers.',
+        'Could not load /models/yolo26n.onnx. This deploy is missing the model file. Redeploy so the build can download it, or choose an ONNX file with Load ONNX. The browser cannot download the GitHub release directly because it does not send CORS headers.',
       )
     }
     throw error
